@@ -180,9 +180,12 @@
             };
             const parseLength = (value) => value === '' ? '' : Math.max(1, parseInt(value, 10) || 1);
 
-            const ArrowButton = ({ direction, onClick }) => (
+            // A plain function, not a component: defined in here, a component would be rebuilt on every
+            // render and the button would lose keyboard focus after each press
+            const arrowButton = (direction, onClick) => (
                 <button 
                     onClick={onClick} 
+                    aria-label={direction === 'up' ? 'Increase by 5 minutes' : 'Decrease by 5 minutes'}
                     className={`p-1.5 rounded-lg transition-all duration-200 shadow-sm border
                         ${isDarkMode 
                             ? 'bg-slate-800 border-slate-700 text-slate-300 hover:bg-indigo-600 hover:text-white hover:border-indigo-500' 
@@ -245,8 +248,8 @@
                                         <div className="flex items-center gap-3">
                                             <input type="number" value={activeLength} min="1" onChange={(e) => setActiveLength(parseLength(e.target.value))} onBlur={() => setActiveLength(effActive)} className={`flex-1 px-4 py-3 rounded-xl border outline-none focus:ring-2 focus:ring-indigo-500/20 ${isDarkMode ? 'bg-slate-800 border-slate-700 focus:border-indigo-500' : 'bg-slate-50 border-slate-200 focus:border-indigo-500'}`} />
                                             <div className="flex flex-col gap-1.5">
-                                                <ArrowButton direction="up" onClick={() => adjustValue(setActiveLength, 1, 5)} />
-                                                <ArrowButton direction="down" onClick={() => adjustValue(setActiveLength, -1, 5)} />
+                                                {arrowButton("up", () => adjustValue(setActiveLength, 1, 5))}
+                                                {arrowButton("down", () => adjustValue(setActiveLength, -1, 5))}
                                             </div>
                                         </div>
                                     </div>
@@ -256,8 +259,8 @@
                                         <div className="flex items-center gap-3">
                                             <input type="number" value={restLength} min="1" onChange={(e) => setRestLength(parseLength(e.target.value))} onBlur={() => setRestLength(effRest)} className={`flex-1 px-4 py-3 rounded-xl border outline-none focus:ring-2 focus:ring-indigo-500/20 ${isDarkMode ? 'bg-slate-800 border-slate-700 focus:border-indigo-500' : 'bg-slate-50 border-slate-200 focus:border-indigo-500'}`} />
                                             <div className="flex flex-col gap-1.5">
-                                                <ArrowButton direction="up" onClick={() => adjustValue(setRestLength, 1, 5)} />
-                                                <ArrowButton direction="down" onClick={() => adjustValue(setRestLength, -1, 5)} />
+                                                {arrowButton("up", () => adjustValue(setRestLength, 1, 5))}
+                                                {arrowButton("down", () => adjustValue(setRestLength, -1, 5))}
                                             </div>
                                         </div>
                                     </div>
